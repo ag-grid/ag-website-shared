@@ -34,11 +34,14 @@ export function ctaAttributes({
     };
 }
 
-/** The hero's two calls to action: the site's own, or the docs and the demo. */
-export const heroCtas = ({ ctas, urls }: Pick<DecisionPageSite, 'ctas' | 'urls'>): DecisionPageCta[] =>
+/** The hero's two calls to action: the site's own, or the docs and the demo, `demoUrl` when the page has its own. */
+export const heroCtas = (
+    { ctas, urls }: Pick<DecisionPageSite, 'ctas' | 'urls'>,
+    demoUrl?: string
+): DecisionPageCta[] =>
     ctas?.hero ?? [
         { action: 'get-started', url: urls.getStarted, label: HERO_CTAS.getStarted },
-        { action: 'demo', url: urls.demo, label: HERO_CTAS.demo },
+        { action: 'demo', url: demoUrl ?? urls.demo, label: HERO_CTAS.demo },
     ];
 
 /** The get started panel's two calls to action: the site's own, or the docs and a trial licence. */
